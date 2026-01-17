@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cloud Gaming Network Test</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Cloud Gaming Network Test</h1>
+
+      <section class="card">
+        <div class="row">
+          <label>Connection type</label>
+          <select id="connType">
+            <option value="ethernet">Ethernet</option>
+            <option value="wifi" selected>Wi‑Fi</option>
+            <option value="cellular">Cellular</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Wi‑Fi band (if Wi‑Fi)</label>
+          <select id="wifiBand">
+            <option value="not_applicable">N/A</option>
+            <option value="2.4">2.4 GHz</option>
+            <option value="5" selected>5 GHz</option>
+            <option value="6">6 GHz</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Other heavy traffic right now?</label>
+          <select id="busyNet">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <button id="startBtn">Run test (about 2 minutes)</button>
+          <button id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div class="row small">
+          <div id="status">Idle.</div>
+        </div>
+
+        <div class="row">
+          <div class="progressOuter">
+            <div id="progressInner" class="progressInner" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="row small">
+          <div id="transportInfo"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <div id="resultSummary" class="mono small">No result yet.</div>
+        <div id="resultDetails" class="mono small"></div>
+      </section>
+
+      <section class="card">
+        <h2>Log</h2>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

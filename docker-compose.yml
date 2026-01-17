@@ -1,0 +1,12 @@
+services:
+  nettest:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - REGION=local
+      - ICE_URLS=stun:stun.l.google.com:19302
+      # Optional TURN (if ICE_URLS includes turn:)
+      # - TURN_USERNAME=...
+      # - TURN_CREDENTIAL=...
